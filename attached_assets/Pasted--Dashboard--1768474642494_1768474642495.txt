@@ -1,0 +1,134 @@
+장례식장 현황판(Dashboard)은 **'엄숙함', '명확한 가독성', '실시간 정보 반영'**이 핵심입니다. 방문객들이 멀리서도 상주와 고인의 이름을 찾을 수 있어야 합니다.
+Svelte의 반응성과 Tailwind CSS의 그리드 시스템을 활용하여, 12개의 빈소(호실) 정보를 한 화면에 깔끔하게 보여주는 프로젝트 계획을 제안합니다.
+📅 프로젝트 계획서: 장례식장 종합 상황판 (12개실)
+기술 스택: Svelte (SvelteKit 권장), Tailwind CSS, TypeScript (선택)
+목표: 대형 TV/모니터에 12개의 빈소 현황을 그리드 형태로 출력
+1단계: 데이터 구조 설계 (Data Structure)
+가장 먼저 화면에 뿌려질 데이터 모델을 정의해야 합니다. 장례식장 정보에 필수적인 필드들입니다.
+ * 상태 (State): 입실(Occupied), 공실(Empty), 발인완료(Completed)
+ * 고인 정보: 성함, 사진(URL), 연세, 종교
+ * 상주 정보: 대표 상주 및 가족들 이름
+ * 장례 정보: 빈소 호수, 입관 시간, 발인 시간, 장지(매장/화장 장소)
+<!-- end list -->
+// src/lib/types.js (예시)
+export interface Room {
+  id: number;           // 호실 번호 (1 ~ 12)
+  status: 'active' | 'empty'; // 사용 중 여부
+  deceased: {
+    name: string;       // 고인 성함 (예: 故 홍길동)
+    age: number;        // 향년
+    photoUrl?: string;  // 영정 사진 경로
+  };
+  mourners: string[];   // 상주 명단 (배열)
+  schedule: {
+    enter: string;      // 입실 일시
+    valediction: string;// 발인 일시
+    burial: string;     // 장지
+  };
+}
+
+2단계: UI/UX 레이아웃 전략 (Tailwind CSS)
+12개 호실을 한 화면에 보여주기 위한 그리드 전략입니다. 대형 모니터(1920x1080 이상)를 기준으로 합니다.
+ * 배경: 검정(#000) 또는 아주 어두운 회색(#111827) - 엄숙한 분위기 및 눈부심 방지.
+ * 그리드: 4열 x 3행 구조가 가장 안정적입니다. (가로가 긴 모니터 기준)
+ * 폰트: 가독성이 뛰어난 고딕 계열 (Noto Sans KR), 고인은 굵게, 상주는 보통 굵기.
+3단계: 핵심 컴포넌트 개발
+Svelte의 컴포넌트 기반 구조를 활용하여 유지보수를 쉽게 만듭니다.
+1. RoomCard.svelte (개별 빈소 카드)
+각 빈소의 정보를 보여주는 단위 컴포넌트입니다.
+<script>
+  export let room; // 상위에서 전달받은 데이터
+</script>
+
+<div class="h-full border border-gray-700 bg-gray-900 text-white p-4 rounded-lg flex flex-col justify-between shadow-lg">
+  {#if room.status === 'active'}
+    <div class="flex justify-between items-start border-b border-gray-700 pb-2 mb-2">
+      <h2 class="text-3xl font-bold text-yellow-500">{room.id}호실</h2>
+      <div class="text-right">
+        <span class="block text-sm text-gray-400">발인일시</span>
+        <span class="text-xl font-bold">{room.schedule.valediction}</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 my-2">
+      <div class="w-16 h-20 bg-gray-700 flex items-center justify-center">
+        {#if room.deceased.photoUrl}
+            <img src={room.deceased.photoUrl} alt="영정" class="w-full h-full object-cover"/>
+        {:else}
+            <span class="text-xs text-gray-500">사진</span>
+        {/if}
+      </div>
+      <div>
+        <h1 class="text-4xl font-black mb-1">故 {room.deceased.name} <span class="text-lg font-normal">({room.deceased.age}세)</span></h1>
+        <p class="text-gray-300 text-sm">장지: {room.schedule.burial}</p>
+      </div>
+    </div>
+
+    <div class="mt-auto bg-gray-800 p-2 rounded">
+      <span class="text-gray-400 text-sm mr-2 font-bold">[상주]</span>
+      <p class="text-lg leading-snug break-keep line-clamp-3">
+        {room.mourners.join(', ')}
+      </p>
+    </div>
+
+  {:else}
+    <div class="h-full flex items-center justify-center flex-col opacity-30">
+      <h2 class="text-3xl font-bold">{room.id}호실</h2>
+      <p class="text-2xl mt-2">현재 비어있습니다</p>
+    </div>
+  {/if}
+</div>
+
+2. Dashboard.svelte (메인 화면)
+전체 레이아웃을 잡고 12개의 카드를 반복 출력합니다.
+<script>
+  import RoomCard from '../components/RoomCard.svelte';
+  import { onMount } from 'svelte';
+  
+  // 12개의 더미 데이터 혹은 API 호출 데이터
+  let rooms = Array.from({ length: 12 }, (_, i) => ({
+    id: i + 1,
+    status: i % 3 === 0 ? 'empty' : 'active', // 테스트용 섞기
+    deceased: { name: '홍길동', age: 80 + i },
+    mourners: ['김철수', '김영희', '이민수', '박지성', '손흥민'],
+    schedule: { valediction: '10월 24일 08:00', burial: '서울추모공원' }
+  }));
+
+  // 현재 시간 실시간 업데이트 기능 (선택)
+  let currentTime = new Date();
+  onMount(() => {
+    const timer = setInterval(() => currentTime = new Date(), 1000);
+    return () => clearInterval(timer);
+  });
+</script>
+
+<main class="w-screen h-screen bg-black text-white p-4 overflow-hidden flex flex-col">
+  <header class="flex justify-between items-center mb-4 px-2">
+    <h1 class="text-4xl font-bold tracking-widest text-gray-200">OOO 병원 장례식장</h1>
+    <div class="text-2xl font-mono text-yellow-500">
+      {currentTime.toLocaleTimeString()}
+    </div>
+  </header>
+
+  <div class="grid grid-cols-4 grid-rows-3 gap-4 flex-grow">
+    {#each rooms as room}
+      <RoomCard {room} />
+    {/each}
+  </div>
+  
+  <footer class="mt-4 text-center text-gray-500 text-lg">
+    삼가 고인의 명복을 빕니다.
+  </footer>
+</main>
+
+4단계: 디테일 및 기능 추가 (Next Steps)
+ * 반응형 폰트 크기 (Clamp):
+   * 화면 크기에 따라 글자가 잘리지 않도록 Tailwind의 text-clamp 플러그인을 쓰거나 view-port 단위(vw, vh)를 적절히 섞어 쓰는 것이 좋습니다.
+ * 전체 화면 모드 (Kiosk Mode):
+   * 브라우저에서 F11을 눌러 전체 화면으로 띄웁니다.
+ * 관리자 페이지 (Admin):
+   * 상주나 직원이 데이터를 입력할 수 있는 별도의 입력 폼 페이지(ex: /admin)가 필요합니다. 여기서 입력한 데이터가 Store나 DB(Firebase/Supabase)에 저장되고, 대시보드는 이를 실시간으로 구독(Subscribe)하여 화면을 갱신해야 합니다.
+ * 색상 구분:
+   * 입관 전, 발인 대기 등 상태에 따라 테두리 색상이나 뱃지 색상을 다르게(흰색, 노란색, 회색) 주면 직관적입니다.
+💡 제안하는 다음 단계
+지금 바로 코딩을 시작할 수 있도록 **"초기 더미 데이터(JSON)가 포함된 Svelte 전체 코드 템플릿"**을 작성해 드릴까요? 아니면 "관리자 페이지(데이터 입력)" 구상부터 먼저 도와드릴까요?
