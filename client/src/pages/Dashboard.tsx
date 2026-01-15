@@ -17,7 +17,7 @@ export default function Dashboard() {
         <div className="max-w-[1920px] mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex flex-col items-center md:items-start">
             <h1 className="text-3xl md:text-4xl font-serif text-primary tracking-wide drop-shadow-sm">
-              ETERNAL REST
+              장례식장 종합 현황판
             </h1>
             <p className="text-sm md:text-base text-muted-foreground tracking-widest uppercase">
               Funeral Home Dashboard
@@ -33,15 +33,15 @@ export default function Dashboard() {
           {isLoading ? (
             <div className="flex-1 flex flex-col items-center justify-center gap-4 text-muted-foreground">
               <Loader2 className="w-12 h-12 animate-spin text-primary" />
-              <p className="text-lg tracking-widest uppercase">Loading Room Data...</p>
+              <p className="text-lg tracking-widest uppercase">데이터를 불러오는 중...</p>
             </div>
           ) : error ? (
             <div className="flex-1 flex items-center justify-center p-4">
               <Alert variant="destructive" className="max-w-md bg-destructive/10 border-destructive/20 text-destructive-foreground">
                 <AlertCircle className="h-5 w-5" />
-                <AlertTitle className="text-lg font-serif mb-2">System Error</AlertTitle>
+                <AlertTitle className="text-lg font-serif mb-2">시스템 오류</AlertTitle>
                 <AlertDescription>
-                  Failed to load dashboard data. Please check your connection or contact support.
+                  데이터를 불러오지 못했습니다. 연결 상태를 확인하거나 지원팀에 문의하세요.
                 </AlertDescription>
               </Alert>
             </div>
@@ -53,7 +53,7 @@ export default function Dashboard() {
               
               {(!sortedRooms || sortedRooms.length === 0) && (
                 <div className="col-span-full flex items-center justify-center text-muted-foreground h-64 border border-dashed border-white/10 rounded-xl">
-                  No rooms configured in system.
+                  시스템에 설정된 호실이 없습니다.
                 </div>
               )}
             </div>
@@ -64,7 +64,7 @@ export default function Dashboard() {
       {/* Footer */}
       <footer className="py-4 border-t border-white/5 bg-black/20 text-center">
         <p className="font-serif italic text-muted-foreground/60 text-sm md:text-base">
-          "May the souls of the faithful departed, through the mercy of God, rest in peace."
+          "삼가 고인의 명복을 빕니다."
         </p>
       </footer>
     </div>

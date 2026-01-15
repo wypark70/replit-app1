@@ -91,17 +91,17 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
             name="status"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Room Status</FormLabel>
+                <FormLabel>호실 상태</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select status" />
+                      <SelectValue placeholder="상태 선택" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="empty">Empty</SelectItem>
-                    <SelectItem value="active">Active</SelectItem>
-                    <SelectItem value="completed">Completed</SelectItem>
+                    <SelectItem value="empty">비어있음</SelectItem>
+                    <SelectItem value="active">사용 중</SelectItem>
+                    <SelectItem value="completed">발인 완료</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -116,7 +116,7 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
               onClick={handleClear}
               className="w-full bg-red-900/20 hover:bg-red-900/40 text-red-200 border border-red-900/50"
             >
-              Clear Room Data
+              데이터 초기화
             </Button>
           </div>
         </div>
@@ -129,9 +129,9 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
                 name="deceasedName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Deceased Name</FormLabel>
+                    <FormLabel>고인 성함</FormLabel>
                     <FormControl>
-                      <Input placeholder="Full Name" {...field} value={field.value || ""} />
+                      <Input placeholder="故 홍길동" {...field} value={field.value || ""} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -143,9 +143,9 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
                   name="deceasedAge"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Age</FormLabel>
+                      <FormLabel>연세</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="Age" {...field} value={field.value || ""} />
+                        <Input type="number" placeholder="80" {...field} value={field.value || ""} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -156,16 +156,16 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
                   name="deceasedGender"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Gender</FormLabel>
+                      <FormLabel>성별</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value || ""}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Gender" />
+                            <SelectValue placeholder="성별" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="Male">Male</SelectItem>
-                          <SelectItem value="Female">Female</SelectItem>
+                          <SelectItem value="남">남</SelectItem>
+                          <SelectItem value="여">여</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -181,9 +181,9 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
                 name="religion"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Religion</FormLabel>
+                    <FormLabel>종교</FormLabel>
                     <FormControl>
-                      <Input placeholder="Christian, Buddhist, etc." {...field} value={field.value || ""} />
+                      <Input placeholder="기독교, 불교, 천주교 등" {...field} value={field.value || ""} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -194,7 +194,7 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
                 name="deceasedPhotoUrl"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Photo URL</FormLabel>
+                    <FormLabel>영정 사진 URL</FormLabel>
                     <FormControl>
                       <Input placeholder="https://..." {...field} value={field.value || ""} />
                     </FormControl>
@@ -210,7 +210,7 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
                 name="enterTime"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Enter Time</FormLabel>
+                    <FormLabel>입실 일시</FormLabel>
                     <FormControl>
                       <Input placeholder="MM-DD HH:mm" {...field} value={field.value || ""} />
                     </FormControl>
@@ -223,7 +223,7 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
                 name="valedictionTime"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Valediction Time</FormLabel>
+                    <FormLabel>발인 일시</FormLabel>
                     <FormControl>
                       <Input placeholder="MM-DD HH:mm" {...field} value={field.value || ""} />
                     </FormControl>
@@ -236,9 +236,9 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
                 name="burialPlace"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Burial Place</FormLabel>
+                    <FormLabel>장지</FormLabel>
                     <FormControl>
-                      <Input placeholder="Cemetery / Location" {...field} value={field.value || ""} />
+                      <Input placeholder="추모공원 / 장소" {...field} value={field.value || ""} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -251,9 +251,9 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
               name="chiefMourner"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Chief Mourner</FormLabel>
+                  <FormLabel>상주 성함</FormLabel>
                   <FormControl>
-                    <Input placeholder="Name of chief mourner" {...field} value={field.value || ""} />
+                    <Input placeholder="대표 상주 성함" {...field} value={field.value || ""} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -265,10 +265,10 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
               name="mourners"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Other Mourners</FormLabel>
+                  <FormLabel>가족 명단</FormLabel>
                   <FormControl>
                     <Textarea 
-                      placeholder="List names separated by commas" 
+                      placeholder="이름들을 쉼표로 구분하여 입력하세요" 
                       className="resize-none h-20" 
                       {...field} 
                       value={field.value || ""} 
@@ -289,7 +289,7 @@ export function RoomEditor({ room, onSuccess }: RoomEditorProps) {
           >
             {isPending ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            ) : "Save Changes"}
+            ) : "저장하기"}
           </Button>
         </div>
       </form>

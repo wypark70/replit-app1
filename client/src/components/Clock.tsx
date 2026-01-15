@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
+import { ko } from "date-fns/locale";
 
 export function Clock() {
   const [time, setTime] = useState(new Date());
@@ -17,7 +18,7 @@ export function Clock() {
         {format(time, "HH:mm:ss")}
       </div>
       <div className="text-sm md:text-base text-muted-foreground uppercase tracking-widest mt-1">
-        {format(time, "EEEE, MMMM do, yyyy")}
+        {format(time, "yyyy년 MM월 dd일 (eeee)", { locale: ko })}
       </div>
     </div>
   );

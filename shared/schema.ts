@@ -8,21 +8,21 @@ export const rooms = pgTable("rooms", {
   roomNumber: integer("room_number").notNull().unique(), // 1-12
   status: text("status").notNull().default("empty"), // 'empty', 'active', 'completed'
   
-  // Deceased Information
+  // 고인 정보 (Deceased Information)
   deceasedName: text("deceased_name"),
   deceasedAge: integer("deceased_age"),
-  deceasedGender: text("deceased_gender"), // 'Male', 'Female'
+  deceasedGender: text("deceased_gender"), // '남', '여'
   deceasedPhotoUrl: text("deceased_photo_url"),
   religion: text("religion"),
   
-  // Mourners (Stored as simple text for display flexibility, or JSON could be used)
+  // 상주 정보 (Mourners)
   chiefMourner: text("chief_mourner"),
-  mourners: text("mourners"), // Comma separated list
+  mourners: text("mourners"), // 쉼표로 구분된 명단
   
-  // Schedule
-  enterTime: text("enter_time"), // "YYYY-MM-DD HH:mm" or display string
-  valedictionTime: text("valediction_time"), // Balin
-  burialPlace: text("burial_place"), // Jangji
+  // 일정 (Schedule)
+  enterTime: text("enter_time"), // 입실 일시
+  valedictionTime: text("valediction_time"), // 발인 일시
+  burialPlace: text("burial_place"), // 장지
 });
 
 export const insertRoomSchema = createInsertSchema(rooms).pick({

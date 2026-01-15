@@ -53,7 +53,7 @@ export function RoomCard({ room }: RoomCardProps) {
                   "text-3xl font-serif font-bold tracking-tight",
                   isActive ? "text-primary" : "text-muted-foreground"
                 )}>
-                  Room {room.roomNumber}
+                  {room.roomNumber}호실
                 </span>
                 {isActive && room.religion && (
                   <span className="text-xs px-2 py-0.5 rounded-full border border-white/10 bg-white/5 text-muted-foreground">
@@ -64,7 +64,7 @@ export function RoomCard({ room }: RoomCardProps) {
               
               {!isActive && (
                 <span className="text-xs uppercase tracking-widest text-muted-foreground/50 font-bold border border-white/5 px-2 py-1 rounded">
-                  Available
+                  비어있음
                 </span>
               )}
             </div>
@@ -77,7 +77,7 @@ export function RoomCard({ room }: RoomCardProps) {
                     {room.deceasedPhotoUrl ? (
                       <img 
                         src={room.deceasedPhotoUrl} 
-                        alt={room.deceasedName || "Deceased"} 
+                        alt={room.deceasedName || "고인"} 
                         className="w-full h-full object-cover grayscale opacity-90"
                       />
                     ) : (
@@ -89,25 +89,25 @@ export function RoomCard({ room }: RoomCardProps) {
                   
                   <div className="flex-1 min-w-0">
                     <h3 className="text-2xl font-bold text-foreground leading-tight truncate mb-1">
-                      {displayOrFallback(room.deceasedName, "Unknown Name")}
+                      {displayOrFallback(room.deceasedName, "성함 미상")}
                     </h3>
                     <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3">
                       <span>{displayOrFallback(room.deceasedGender)}</span>
                       <span className="w-1 h-1 rounded-full bg-white/20" />
-                      <span>Age {room.deceasedAge ?? "?"}</span>
+                      <span>{room.deceasedAge ?? "?"}세</span>
                     </div>
 
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2 text-sm">
                         <Calendar className="w-3.5 h-3.5 text-primary/70" />
-                        <span className="text-muted-foreground text-xs uppercase tracking-wider">Valediction:</span>
+                        <span className="text-muted-foreground text-xs uppercase tracking-wider">발인일시:</span>
                         <span className="text-primary font-medium">
                           {displayOrFallback(room.valedictionTime)}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 text-sm">
                         <MapPin className="w-3.5 h-3.5 text-muted-foreground/70" />
-                        <span className="text-muted-foreground text-xs uppercase tracking-wider">Burial:</span>
+                        <span className="text-muted-foreground text-xs uppercase tracking-wider">장지:</span>
                         <span className="text-foreground/90 truncate">
                           {displayOrFallback(room.burialPlace)}
                         </span>
@@ -119,7 +119,7 @@ export function RoomCard({ room }: RoomCardProps) {
                 {/* Footer Info */}
                 <div className="mt-auto pt-3 border-t border-white/5">
                   <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-                    <span className="text-muted-foreground">Chief Mourner:</span>
+                    <span className="text-muted-foreground">상주:</span>
                     <span className="font-medium text-foreground truncate">{displayOrFallback(room.chiefMourner)}</span>
                   </div>
                 </div>
@@ -127,7 +127,7 @@ export function RoomCard({ room }: RoomCardProps) {
             ) : (
               <div className="flex-1 flex items-center justify-center">
                 <p className="text-muted-foreground/40 text-sm font-medium italic">
-                  Select to assign room
+                  현재 비어있습니다
                 </p>
               </div>
             )}
@@ -138,7 +138,7 @@ export function RoomCard({ room }: RoomCardProps) {
       <DialogContent className="sm:max-w-2xl bg-card border-border text-foreground">
         <DialogHeader>
           <DialogTitle className="text-2xl font-serif text-primary">
-            Manage Room {room.roomNumber}
+            {room.roomNumber}호실 관리
           </DialogTitle>
         </DialogHeader>
         <RoomEditor room={room} onSuccess={() => setOpen(false)} />
